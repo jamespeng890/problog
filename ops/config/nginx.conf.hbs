@@ -1,0 +1,24 @@
+server {
+    listen 80;
+    server_name {{DOMAIN}};
+
+    location / {
+        proxy_pass http://127.0.0.1:{{PORT}};
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Static Assets (Themes/Uploads)
+    location /content/ {
+        alias /var/www/nexuscms/content/;
+        expires 30d;
+        access_log off;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
